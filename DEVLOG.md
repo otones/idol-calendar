@@ -651,3 +651,16 @@
 - 实测：1440 / 1280 / 1024 / 860 四档只剩 3 个按钮、箭头常驻可见、与动作条间距 11px；
   点箭头能收起、点行能展开、点扳手能开编辑弹窗，表头与行列边界逐像素一致；无 JS 报错。
 - 镜像 `idol-calendar:50`。
+
+### 改用 docker compose 部署 + 发布到 GitHub（12-14 00:10）
+
+- 新增 `compose.yaml`：`build: .` → 镜像 `idol-calendar:latest`，`${IDOL_PORT:-61301}:8770`、
+  `./data:/app/data`、`python3 urllib` 健康探针（8770/，30s / 3 次）、json-file 10m×3
+- 网络显式 `172.16.64.0/20`：不指定时 Docker 默认池已满，自动落到 `192.168.16.0/20`（宿主机同段，
+  回包会被 tailscale 隧道接走，实测历史故障）
+- `docker rm -f` 旧的 `docker run` 容器 → `docker compose up -d --build`；`(healthy)`、61301 200
+- 切换前后数据一致：26 张表、event 81、member 277、appearance 698、song 419、photos 177；
+  挂载 `/vol1/1000/docker/idol-calendar/data → /app/data`
+- 发布 `otones/idol-calendar`（public）：首 commit 43 文件；`.gitignore` 排除 `data/`、`qc-test/`、
+  `*.db`、`*.xlsx`、`.env`（qc-test 脚本里有明文 sudo 密码，一律不进仓库）
+- README 部署段改写为 compose 用法，内网 LLM 地址换成 `127.0.0.1` 示例

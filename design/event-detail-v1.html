@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>活动详情页改版 · 设计稿 v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ 设计稿文档 ============ */
+:root{
+  --bg:#FFF8F4; --board:#FCE4D6; --paper:#FFFFFF; --paper-2:#FFF9F5;
+  --ink:#2E2431; --ink-2:#6E5F6B; --ink-3:#A08F9A; --ink-4:#C4B2BC;
+  --line:#F6E7DF; --line-2:#FBEFE9;
+  --rose:#EE6A89; --rose-deep:#D9466C; --rose-soft:#FFF0F4;
+  --mint:#35BFA3; --butter:#FFC94D;
+  --cjk:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --num:"Outfit","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --shadow:0 14px 40px -12px rgba(184,115,105,.10);
+  --shadow-rose:0 6px 16px -4px rgba(238,106,137,.45);
+  --grad-rose:linear-gradient(100deg,#EE6A89,#F996AC);
+  --docbg:#F2EAE4;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;background:var(--docbg);color:var(--ink);
+  font:15px/1.65 var(--cjk);-webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3,h4,p{margin:0}
+.doc{max-width:1560px;margin:0 auto;padding:44px 40px 80px}
+
+/* 文档头 */
+.dochead{display:flex;align-items:flex-end;gap:40px;margin-bottom:30px}
+.kicker{font-family:var(--num);font-size:12px;font-weight:600;letter-spacing:2.4px;color:var(--rose-deep);text-transform:uppercase}
+.dochead h1{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:8px 0 10px}
+.dochead .sub{font-size:16px;color:var(--ink-2);max-width:760px}
+.docmeta{margin-left:auto;text-align:right;font-size:13px;color:var(--ink-3);line-height:1.9;flex:none}
+.docmeta b{color:var(--ink-2);font-weight:600}
+
+/* 变更三张卡 */
+.change{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:34px}
+.ccard{background:var(--paper);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);display:flex;gap:14px}
+.ccard .n{font-family:var(--num);font-size:12px;font-weight:700;letter-spacing:1px;color:var(--rose);padding-top:3px}
+.ccard b{display:block;font-size:16px;margin-bottom:4px}
+.ccard p{font-size:14px;color:var(--ink-2);line-height:1.6}
+
+/* 段落标题 */
+.sechead{display:flex;align-items:baseline;gap:14px;margin:44px 0 16px}
+.sechead h2{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.sechead .tag{font-family:var(--num);font-size:12px;font-weight:600;letter-spacing:1.4px;color:var(--ink-3)}
+.sechead .right{margin-left:auto;display:flex;gap:8px}
+
+/* 画框 */
+.frame-wrap{background:var(--paper);border-radius:22px;padding:10px;box-shadow:0 24px 60px -28px rgba(120,70,80,.35)}
+.frame-fit{position:relative;overflow:hidden;border-radius:16px}
+.frame{width:1440px;height:900px;transform-origin:top left;background:var(--bg);position:relative;overflow:hidden}
+.frame.small{width:760px;height:430px}
+.annot{position:absolute;width:22px;height:22px;border-radius:50%;background:#2E2431;color:#fff;
+  font-family:var(--num);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.28);z-index:9}
+.annot.off{display:none}
+
+/* 图例 */
+.legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.legend .lg{background:#FFFDFB;border:1px solid rgba(46,36,49,.055);border-radius:12px;padding:12px 14px}
+.lg{display:flex;gap:9px;font-size:13px;color:var(--ink-2);line-height:1.55}
+.lg::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--rose);margin-top:9px}
+.lg i{font-style:normal;color:var(--ink);font-weight:600}
+
+/* 规则区 */
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.rcard{background:var(--paper);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
+.rcard h3{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.rcard h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.rcard.wide{grid-column:1/-1}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:8px 18px;font-size:14px;line-height:1.6}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0;color:var(--ink-2)}
+.kv dd b{color:var(--ink);font-weight:600}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin-top:4px}
+.flow .st{background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:5px 13px;color:var(--ink);font-weight:500}
+.flow .ar{color:var(--ink-4)}
+.note{font-size:13px;color:var(--ink-3);margin-top:10px;line-height:1.7}
+.dont{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);line-height:1.85}
+.dont li::marker{color:var(--rose)}
+
+/* ============ 画框内的 App（1:1 真实尺寸） ============ */
+.app{width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
+  font:15px/1.6 var(--cjk);overflow:hidden;position:relative}
+.app .topbar{display:flex;align-items:center;gap:24px;height:64px;padding:0 28px;flex:none;background:var(--paper);
+  box-shadow:0 2px 10px -4px rgba(46,36,49,.06);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:9px;flex:none}
+.brandtext{display:flex;flex-direction:column;line-height:1.06}
+.brandtext b{font-size:18px;font-weight:700}
+.brandtext i{font-style:normal;font-family:var(--num);font-size:10.5px;font-weight:500;letter-spacing:1.6px;color:var(--ink-3)}
+.app .tabs{display:flex;gap:2px;padding:3px;border-radius:999px;background:#FFF1EA}
+.app .tab{height:36px;padding:0 20px;border-radius:999px;display:flex;align-items:center;font-size:14px;font-weight:500;color:var(--ink-2)}
+.app .tab.active{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 2px 6px rgba(140,70,85,.12)}
+.app .spacer{flex:1}
+.app .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600}
+.app .btn.solid{background:var(--grad-rose);color:#fff;box-shadow:var(--shadow-rose)}
+
+.work{flex:1;min-height:0;display:flex;gap:24px;padding:18px 26px 18px 26px}
+
+/* —— 左侧：收窄的月历 —— */
+.mini{width:296px;flex:none;align-self:flex-start;background:var(--paper);border-radius:18px;padding:16px 16px 14px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0;max-height:100%}
+.mini-head{display:flex;align-items:flex-start;gap:8px;margin-bottom:12px}
+.mini-year{font-family:var(--num);font-size:11px;font-weight:600;letter-spacing:2px;color:var(--ink-3)}
+.mini-month{display:flex;align-items:baseline;gap:4px;line-height:.95;margin-top:2px}
+.mini-month b{font-family:var(--num);font-size:30px;font-weight:800;letter-spacing:-.02em}
+.mini-month span{font-size:14px;font-weight:700}
+.mini-nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.mbtn{width:26px;height:26px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink-2);line-height:1}
+.mbtn:hover{border-color:#EFD4C9;color:var(--ink)}
+.mtoday{height:26px;padding:0 11px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);
+  font-size:12px;font-weight:500;color:var(--ink-2)}
+.mini-week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:4px}
+.mini-week span{text-align:center;font-size:11px;color:var(--ink-4);font-weight:500}
+.mini-week span.wk{color:#D9A5B0}
+.mini-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.mcell{position:relative;height:38px;border-radius:9px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;transition:background .12s}
+.mcell:hover{background:var(--paper-2)}
+.mcell .d{font-family:var(--num);font-size:12.5px;font-weight:500;color:var(--ink-2);line-height:1}
+.mcell.out .d{color:var(--ink-4);opacity:.6}
+.mcell.today .d{color:var(--rose-deep);font-weight:700}
+.mcell.on{background:#FFE9EF;box-shadow:inset 0 0 0 1.5px #F8BCCB}
+.mcell.on .d{color:var(--rose-deep);font-weight:700}
+.mdots{display:flex;gap:2.5px;height:4px;align-items:center}
+.mdots i{width:4px;height:4px;border-radius:50%;display:block}
+.mcell.out .mdots{opacity:.45}
+.mini-foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;
+  border-top:1px solid var(--line-2);font-size:12px;color:var(--ink-3)}
+.mini-foot b{font-family:var(--num);font-size:12.5px;color:var(--ink-2);font-weight:600}
+.mini-day{margin-top:10px;overflow:auto;min-height:0}
+.mdl-head{display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--ink-3);margin:0 2px 7px}
+.mdl-head b{color:var(--ink-2);font-weight:600}
+.mdl-item{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;padding:8px 9px;border-radius:10px;
+  transition:background .12s}
+.mdl-item:hover{background:var(--paper-2)}
+.mdl-item.on{background:var(--rose-soft)}
+.mdl-item .bar{width:3px;border-radius:2px;align-self:stretch;min-height:30px;flex:none}
+.mdl-item .tx{min-width:0}
+.mdl-item .tx b{display:block;font-size:12.5px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdl-item .tx small{font-size:11px;color:var(--ink-3);font-family:var(--num)}
+
+/* —— 右侧：整页详情 —— */
+.detail{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.dtop{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex:none}
+.dback{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px 0 8px;border-radius:999px;
+  font-size:13px;color:var(--ink-2)}
+.dback:hover{background:rgba(255,255,255,.75);color:var(--ink)}
+.dacts{margin-left:auto;display:flex;align-items:center;gap:8px}
+.chip{height:32px;padding:0 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);
+  font-size:13px;font-weight:500;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px}
+.chip:hover{border-color:#EFD4C9;color:var(--ink)}
+.chip.accent{background:var(--rose-soft);border-color:#FBD3DE;color:var(--rose-deep);font-weight:600}
+.chip.primary{background:var(--grad-rose);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 5px 14px -6px rgba(238,106,137,.75)}
+.chip.primary:hover{color:#fff;transform:translateY(-1px)}
+.chip.sq{width:32px;padding:0;justify-content:center}
+
+.cols{flex:1;min-height:0;display:flex;gap:26px;overflow:auto;padding-right:4px}
+.cols::-webkit-scrollbar{width:8px}
+.cols::-webkit-scrollbar-thumb{background:#EDDCD4;border-radius:4px}
+
+/* 海报列 */
+.pcol{width:292px;flex:none;position:sticky;top:0;align-self:flex-start;padding-bottom:8px}
+.pmain{width:100%;border-radius:14px;overflow:hidden;box-shadow:0 16px 34px -20px rgba(120,70,80,.55);background:#EFE3DC;display:block}
+.pmain img{width:100%;display:block}
+.pthumbs{display:flex;gap:6px;margin-top:8px}
+.pthumb{width:100%;flex:1;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#EFE3DC;border:1.5px solid transparent;padding:0}
+.pthumb:hover{border-color:#F8BCCB}
+.pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pmore{width:44px;flex:none;aspect-ratio:3/4;border-radius:8px;background:var(--paper);border:1px dashed #EBD5CB;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--num);font-size:11px;color:var(--ink-3);line-height:1.3}
+.pmore b{font-size:13px;color:var(--ink-2)}
+.pph{width:100%;aspect-ratio:3/4;border-radius:14px;border:1.5px dashed #E7D2C8;background:#FFFCFA;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--ink-3);font-size:13px}
+.pph small{font-size:11.5px;color:var(--ink-4)}
+.blank{margin-top:16px;border:1.5px dashed #EBD5CB;border-radius:16px;padding:38px 20px;text-align:center;background:#FFFCFA}
+.blank-ic{width:38px;height:38px;border-radius:50%;background:var(--rose-soft);color:var(--rose);font-size:20px;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.blank b{font-size:15px}
+.blank p{font-size:12.5px;color:var(--ink-3);margin:4px 0 14px}
+.blank-btns{display:flex;gap:8px;justify-content:center}
+.pall{margin-top:9px;font-size:12px;color:var(--ink-3)}
+.pall:hover{color:var(--rose-deep)}
+.plinks{margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,0,0,.05);display:flex;flex-direction:column;gap:7px}
+.plink{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);text-align:left;padding:0}
+.plink:hover{color:var(--rose-deep)}
+.plink .ic{width:14px;height:14px;color:var(--ink-4);flex:none}
+
+/* 内容列 */
+.ccol{flex:1;min-width:0;padding-bottom:30px}
+.etitle{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:2px 0 10px}
+.emeta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2)}
+.dpill{background:var(--rose-soft);color:var(--rose-deep);font-weight:600;border-radius:999px;padding:3px 11px;font-size:12.5px}
+.edot{width:3px;height:3px;border-radius:50%;background:var(--ink-4);display:block}
+.eprice{font-weight:600;color:var(--ink)}
+.eaddr{margin-top:6px;font-size:12.5px;color:var(--ink-3)}
+.estats{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--ink-3)}
+.estats b{font-family:var(--num);font-size:14px;font-weight:700;color:var(--ink);margin-right:2px}
+
+/* tabs */
+.tabs2{display:flex;gap:26px;margin:18px 0 0;border-bottom:1px solid var(--line);position:relative}
+.tabs2 button{position:relative;padding:0 0 11px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.tabs2 button.on{color:var(--ink);font-weight:700}
+.tabs2 button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--rose)}
+.tabs2 .cnt{font-family:var(--num);font-size:11.5px;color:var(--ink-4);margin-left:5px;font-weight:600}
+.tabs2 button.on .cnt{color:var(--rose-deep)}
+
+/* 时间表 */
+.thead{display:flex;align-items:center;justify-content:space-between;margin:12px 2px 8px;font-size:12px;color:var(--ink-3)}
+.thead .l{display:flex;align-items:center;gap:6px}
+.thead .l svg{width:13px;height:13px;color:var(--ink-4)}
+.tools{display:flex;gap:6px}
+.tool{height:26px;padding:0 10px;border-radius:999px;font-size:12px;color:var(--ink-3);border:1px solid transparent}
+.tool:hover{background:var(--paper);border-color:var(--line);color:var(--ink-2)}
+
+.sheet{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.shead{display:flex;align-items:center;gap:10px;padding:0 16px;height:30px;background:#FFFDFC;border-bottom:1px solid var(--line-2)}
+.shead span{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--ink-4)}
+.shead .t{width:92px;flex:none}
+.shead .nm{flex:1}
+.shead .k{width:52px;flex:none;text-align:right}
+.shead .chev{width:14px;flex:none}
+.srow{display:flex;align-items:center;gap:10px;padding:0 16px;height:48px;border-bottom:1px solid var(--line-2);
+  width:100%;text-align:left;transition:background .12s}
+.srow:last-child{border-bottom:0}
+.srow:hover{background:#FFFBF9}
+.srow.open{background:#FFFBF9;border-bottom-color:transparent}
+.srow .t{font-family:var(--num);font-size:12.5px;font-weight:500;color:var(--ink-2);width:92px;flex:none;letter-spacing:.2px}
+.srow .nm{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600}
+.srow .nm .cd{width:7px;height:7px;border-radius:50%;flex:none}
+.srow .nm .sp{padding:1px 7px;border-radius:999px;background:#FDF0F6;color:#B8467B;font-size:10.5px;font-weight:600;letter-spacing:.3px;flex:none}
+.srow .k{width:52px;flex:none;text-align:right;font-family:var(--num);font-size:12.5px;color:var(--ink-3)}
+.srow .k b{color:var(--ink-2);font-weight:600}
+.srow .k.zero{color:var(--ink-4)}
+.srow .chev{width:14px;flex:none;color:var(--ink-4);font-size:13px;text-align:center;transition:transform .16s}
+.srow.open .chev{transform:rotate(90deg);color:var(--rose)}
+.srow.sp{background:linear-gradient(90deg,#FFF6FA,#FFFDFC)}
+
+/* 展开区 */
+.sopen{padding:2px 16px 18px 118px;border-bottom:1px solid var(--line-2);background:#FFFBF9;
+  display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.sopen .blk{min-width:0}
+.sopen .lbl{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:8px}
+.sopen .lbl small{font-weight:400;color:var(--ink-4);font-size:11.5px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{height:27px;padding:0 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);
+  font-size:12.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px}
+.mchip.abs{color:var(--ink-4);text-decoration:line-through}
+.mchip.add{border-style:dashed;color:var(--ink-3)}
+.songs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.songs li{display:flex;gap:8px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.songs .n{font-family:var(--num);color:var(--ink-4);flex:none;width:16px}
+.songs .sg{color:var(--ink);font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.songs .ar{color:var(--ink-4);flex:none}
+.sopen .pht{display:flex;gap:6px}
+.sopen .pht .ph{width:46px;height:58px;border-radius:7px;background:#F4E9E3;border:1px dashed #E7D5CC;
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink-4)}
+
+/* 名单 tab */
+.whohead{display:flex;align-items:baseline;justify-content:space-between;margin-top:14px;font-size:12px;color:var(--ink-3)}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.pcard{background:var(--paper);border-radius:14px;padding:12px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;min-width:0}
+.pcard.more{border:1px dashed #EBD5CB;box-shadow:none;background:transparent;justify-content:center}
+.pcard.more b{color:var(--ink-3);font-weight:600;font-size:12.5px}
+.pcard .av{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  font-family:var(--num);font-size:13px;font-weight:700;color:#fff}
+.pcard .tx{min-width:0}
+.pcard .tx b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .tx small{font-size:11px;color:var(--ink-3);font-family:var(--num)}
+
+/* 资料 tab */
+.info{background:var(--paper);border-radius:16px;padding:6px 20px;box-shadow:var(--shadow);margin-top:14px}
+.irow{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.irow:last-child{border-bottom:0}
+.irow .ik{width:96px;flex:none;color:var(--ink-3)}
+.irow .iv{color:var(--ink-2);min-width:0}
+.irow .iv b{color:var(--ink);font-weight:600}
+
+.crop{padding:16px 20px;background:var(--bg);height:100%;overflow:hidden}
+.crop .people{grid-template-columns:repeat(4,1fr);margin-top:10px}
+
+/* 两个局部并排 */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:44px}
+.duo .sechead{margin:0 0 12px}
+.duo .frame-wrap{padding:8px}
+.duo .subnote{grid-template-columns:1fr;gap:10px;margin-top:12px}
+.duo .sn{padding:14px 16px}
+
+/* 画框 B 的说明 */
+.subnote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.subnote .sn{background:var(--paper);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.subnote b{display:block;font-size:14px;margin-bottom:5px}
+.subnote p{font-size:13px;color:var(--ink-2);line-height:1.65}
+
+@media (max-width:1200px){
+  .change,.rules,.legend,.subnote,.duo{grid-template-columns:1fr}
+  .dochead{flex-direction:column;align-items:flex-start;gap:16px}
+  .docmeta{margin-left:0;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <header class="dochead">
+    <div>
+      <div class="kicker">Design Spec · v1</div>
+      <h1>活动详情页：从抽屉到整页</h1>
+      <p class="sub">点开月历里的活动后，月历收窄成左侧月历条，活动信息占满剩下的整页。详情页参考 ievent.life 的「海报左置 + 时间表右置」，但把只读表格改成可逐行展开编辑的档案。</p>
+    </div>
+    <div class="docmeta">
+      原型数据：<b>2026-11-14 一场不寒冷的雨</b><br>
+      18 个环节 · 17 个团体 · 50 首曲目<br>
+      2026-11-25 · 1:1 尺寸 1440 × 900
+    </div>
+  </header>
+
+  <div class="change">
+    <div class="ccard"><span class="n">01</span><div><b>日历退成侧栏</b><p>296px 宽的月历条常驻左侧：月份、网格、当日场次。切日不离开详情页，点同日第二场直接换页。</p></div></div>
+    <div class="ccard"><span class="n">02</span><div><b>详情占满整页</b><p>海报列 292px 固定跟随，右侧内容列吃满剩余宽度。原来抽屉里 500px 挤成一列的环节，现在一行一条。</p></div></div>
+    <div class="ccard"><span class="n">03</span><div><b>表格只读、展开可编辑</b><p>默认是 ievent 那种「时间 / 环节 / 出席 / 曲目」四列表；点一行才铺开出席名单、曲目、服装照。</p></div></div>
+  </div>
+
+  <!-- ========== 主画框 ========== -->
+  <div class="sechead">
+    <h2>主视图</h2><span class="tag">1440 × 900</span>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-fit" id="fitA">
+      <div class="frame" id="frameA">
+        <div class="app">
+          <header class="topbar">
+            <div class="brand">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.1 9.9L22 12L14.1 14.1L12 22L9.9 14.1L2 12L9.9 9.9Z" fill="#EE6A89"/></svg>
+              <span class="brandtext"><b>偶活日历</b><i>IDOL CALENDAR</i></span>
+            </div>
+            <nav class="tabs">
+              <button class="tab active">日历</button><button class="tab">团体</button><button class="tab">偶像</button><button class="tab">歌曲</button><button class="tab">设置</button>
+            </nav>
+            <div class="spacer"></div>
+            <button class="btn solid">＋ 新建演出</button>
+          </header>
+
+          <div class="work">
+            <aside class="mini" id="mini">
+              <div class="mini-head">
+                <div>
+                  <div class="mini-year">2026</div>
+                  <div class="mini-month"><b>11</b><span>月</span></div>
+                </div>
+                <div class="mini-nav">
+                  <button class="mbtn">‹</button><button class="mbtn">›</button><button class="mtoday">今天</button>
+                </div>
+              </div>
+              <div class="mini-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="wk">六</span><span class="wk">日</span></div>
+              <div class="mini-grid" id="miniGrid"></div>
+              <div class="mini-foot"><span>本月 <b>9</b> 场 · <b>87</b> 次参演</span><span>共 <b>79</b> 场</span></div>
+              <div class="mini-day" id="miniDay"></div>
+            </aside>
+
+            <main class="detail">
+              <div class="dtop">
+                <button class="dback">‹ 月历</button>
+                <div class="dacts">
+                  <button class="chip accent">AI 识图</button>
+                  <button class="chip primary">编辑演出</button>
+                  <button class="chip">官宣补齐</button>
+                  <button class="chip sq">⋯</button>
+                </div>
+              </div>
+
+              <div class="cols" id="colsFull">
+                <div class="pcol">
+                  <button class="pmain"><img id="mainPoster" alt="官宣海报"></button>
+                  <div class="pthumbs" id="pthumbs"></div>
+                  <button class="pall">查看全部 12 张官宣图 →</button>
+                  <div class="plinks">
+                    <button class="plink"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v13H3z"/><path d="M3 7l9 6 9-6"/></svg>票务链接 · 秀动</button>
+                    <button class="plink"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H4z"/><path d="M8 20h8"/></svg>官宣微博 · @OS奥赛乐园</button>
+                  </div>
+                </div>
+
+                <div class="ccol">
+                  <h1 class="etitle">一场不寒冷的雨</h1>
+                  <div class="emeta">
+                    <span class="dpill">11.14 周六</span>
+                    <span>13:05 开演</span><i class="edot"></i>
+                    <span>OS 奥赛乐园</span><i class="edot"></i>
+                    <span class="eprice">¥68 <span style="font-weight:500;color:var(--ink-3)">普通票</span></span>
+                  </div>
+                  <p class="eaddr">杭州市拱墅区石祥路 102 负一层</p>
+                  <div class="estats">
+                    <span><b>18</b> 个环节</span><i class="edot"></i>
+                    <span><b>17</b> 个团体</span><i class="edot"></i>
+                    <span><b>1</b> 场特别演出</span><i class="edot"></i>
+                    <span><b>50</b> 首曲目</span>
+                  </div>
+
+                  <div class="tabs2" id="tabs2">
+                    <button class="on" data-t="prog">环节<span class="cnt">18</span></button>
+                    <button data-t="who">参演名单</button>
+                    <button data-t="info">资料</button>
+                  </div>
+
+                  <div id="panelProg">
+                    <div class="thead">
+                      <div class="l">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        时间表按官宣整理，现场可能微调
+                      </div>
+                      <div class="tools"><button class="tool">按时间排序</button><button class="tool">＋ 添加环节</button></div>
+                    </div>
+                    <div class="sheet" id="sheet"></div>
+                  </div>
+
+                  <div id="panelWho" hidden>
+                    <div class="whohead"><span id="whoCount"></span><span>点名字进偶像页 · 点团体进团体页</span></div>
+                    <div class="people" id="people"></div>
+                  </div>
+
+                  <div id="panelInfo" hidden>
+                    <div class="info">
+                      <div class="irow"><div class="ik">日期</div><div class="iv"><b>2026 年 11 月 14 日</b> · 周六 · 13:05 开演</div></div>
+                      <div class="irow"><div class="ik">场地</div><div class="iv"><b>OS 奥赛乐园</b><br>杭州市拱墅区石祥路 102 负一层</div></div>
+                      <div class="irow"><div class="ik">票价</div><div class="iv"><b>¥68</b> 普通票</div></div>
+                      <div class="irow"><div class="ik">数据来源</div><div class="iv">官宣微博 · 海报识图 · ievent 交叉核对</div></div>
+                      <div class="irow"><div class="ik">备注</div><div class="iv" style="color:var(--ink-3)">还没有备注，点这里写一条</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cols" id="colsStub" hidden>
+                <div class="pcol">
+                  <div class="pph"><span>官宣图待补</span><small>拖图进来，或从微博抓</small></div>
+                  <div class="plinks">
+                    <button class="plink">＋ 添加票务链接</button>
+                    <button class="plink">＋ 挂官宣微博</button>
+                  </div>
+                </div>
+                <div class="ccol">
+                  <h1 class="etitle" id="stubTitle">—</h1>
+                  <div class="emeta">
+                    <span class="dpill" id="stubDate">—</span>
+                    <span id="stubTime">时间待定</span><i class="edot"></i>
+                    <span id="stubVenue">场地待定</span>
+                  </div>
+                  <div class="estats"><span><b>0</b> 个环节</span><i class="edot"></i><span><b>—</b> 个团体</span></div>
+                  <div class="tabs2">
+                    <button class="on">环节<span class="cnt">0</span></button>
+                    <button>参演名单</button>
+                    <button>资料</button>
+                  </div>
+                  <div class="blank">
+                    <div class="blank-ic">＋</div>
+                    <b>还没有环节记录</b>
+                    <p>18 个环节的场次是少数，大部分先只有一张官宣图</p>
+                    <div class="blank-btns"><button class="chip primary">AI 识图拆时间表</button><button class="chip">手动添加</button></div>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="lg"><span><i>月历条</i><br>296px，换月 / 看哪几天有活动 / 切同日场次。</span></div>
+    <div class="lg"><span><i>返回与操作</i><br>「‹ 月历」回全宽；识图 / 编辑 / 官宣补齐在右上。</span></div>
+    <div class="lg"><span><i>海报列</i><br>292px 贴顶；首图 + 4 缩略 + 全部 12 张入口。</span></div>
+    <div class="lg"><span><i>标题区</i><br>34px 标题；一行元信息，一行规模统计。</span></div>
+    <div class="lg"><span><i>环节表</i><br>四列固定，48px 一行，一屏 12 条，两屏看完。</span></div>
+  </div>
+  </div>
+
+  <!-- ========== 两个局部 ========== -->
+  <div class="duo">
+    <section>
+      <div class="sechead">
+        <h2>环节展开态</h2><span class="tag">760 × 430 · 局部</span>
+      </div>
+      <div class="frame-wrap">
+        <div class="frame-fit" id="fitB">
+          <div class="frame small" id="frameB">
+            <div style="padding:18px 20px;background:var(--bg);height:100%;display:flex;flex-direction:column">
+              <div class="thead" style="margin:0 2px 8px">
+                <div class="l">时间表按官宣整理，现场可能微调</div>
+                <div class="tools"><button class="tool">按时间排序</button><button class="tool">＋ 添加环节</button></div>
+              </div>
+              <div class="sheet" id="sheetB" style="overflow:auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="subnote">
+        <div class="sn"><b>点一行才铺开</b><p>收起态一行 48px，一屏能扫 12 条；展开后出席名单、曲目、服装照仍按原来的方式直接改，不跳页不弹窗。</p></div>
+        <div class="sn"><b>出席与曲目分列</b><p>「出席 6 / 曲目 2」两列固定右对齐。0 的用浅灰，一眼看出哪个团还没录。</p></div>
+        <div class="sn"><b>SP 行单独上色</b><p>生日、毕业、披露这类特别环节走淡紫粉底 + 标签，跟团体环节区分开，顺序仍按时间插在原位。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sechead">
+        <h2>参演名单</h2><span class="tag">760 × 430 · 局部</span>
+      </div>
+      <div class="frame-wrap">
+        <div class="frame-fit" id="fitC">
+          <div class="frame small" id="frameC">
+            <div class="crop">
+              <div class="tabs2" style="margin-top:0">
+                <button>环节<span class="cnt">18</span></button>
+                <button class="on">参演名单</button>
+                <button>资料</button>
+              </div>
+              <div class="whohead"><span id="whoCountC"></span><span>点名字进偶像页 · 点团体进团体页</span></div>
+              <div class="people" id="peopleC"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="subnote">
+        <div class="sn"><b>为什么单独一页</b><p>一场 18 个环节、74 个人，平铺在时间表下面会把主线压死。</p></div>
+        <div class="sn"><b>没有照片也能看</b><p>头像位用团体色的字首圆牌顶上，有图再换成图；同名成员只出现一次。</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== 规则 ========== -->
+  <div class="sechead"><h2>尺寸与交互规则</h2><span class="tag">RULES</span></div>
+  <div class="rules">
+    <div class="rcard">
+      <h3>布局</h3>
+      <dl class="kv">
+        <dt>侧栏</dt><dd><b>296px</b> 固定，白色卡片 18px 圆角，不随滚动</dd>
+        <dt>内容区</dt><dd>剩余宽度，左右 padding 26px，列间距 26px</dd>
+        <dt>海报列</dt><dd><b>292px</b>，sticky 贴顶；≥1600 放大到 340px，&lt;1360 缩到 240px</dd>
+        <dt>内容列</dt><dd>自适应，最小 620px</dd>
+        <dt>行高</dt><dd>表格行 <b>48px</b>，展开区 padding 左 118px 对齐环节名</dd>
+        <dt>断点</dt><dd>&lt;1180px 侧栏折成 56px 竖条，点开浮层月历</dd>
+      </dl>
+    </div>
+    <div class="rcard">
+      <h3>状态与交互</h3>
+      <dl class="kv">
+        <dt>进入</dt><dd>点活动 → 月历从整宽收到 296px（220ms ease-out），详情淡入</dd>
+        <dt>返回</dt><dd>「‹ 月历」或 <b>Esc</b>，侧栏展开回全宽日历，选中日保留高亮</dd>
+        <dt>切日</dt><dd>点侧栏任意日期 → 该日场次出现在下方清单，点清单项换详情</dd>
+        <dt>切月</dt><dd>侧栏 ‹ › 只换月历，详情不动（不打断正在看的那场）</dd>
+        <dt>点空日期</dt><dd>只移高亮，详情保留；下方写「这天没有活动」，不把人踢回全宽</dd>
+        <dt>深链</dt><dd><b>#/e/12</b>，刷新、分享、浏览器后退都落回同一场</dd>
+        <dt>删除后</dt><dd>留在日历，回全宽，选中日高亮；不跳到相邻场次</dd>
+        <dt>键盘</dt><dd>↑↓ 切同日场次，←→ 切月，回车展开当前行</dd>
+      </dl>
+    </div>
+    <div class="rcard wide">
+      <h3>不做的事</h3>
+      <ul class="dont">
+        <li>不做全屏抽屉 / 模态——详情是页面，不是浮层，滚动位置、后退、刷新都要像页面。</li>
+        <li>不把环节做成卡片瀑布：18 张卡平铺会占掉两屏，先给表格，需要时才展开。</li>
+        <li>不在侧栏日历里塞活动标题。33px 宽的格子放不下字，只放团体色点，最多 3 个。</li>
+      </ul>
+      <div class="flow">
+        <span class="st">全宽月历</span><span class="ar">→</span>
+        <span class="st">点活动</span><span class="ar">→</span>
+        <span class="st">侧栏 + 整页详情</span><span class="ar">→</span>
+        <span class="st">点行展开编辑</span><span class="ar">→</span>
+        <span class="st">Esc 回全宽</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 改动前后 ========== -->
+  <div class="sechead"><h2>改动前后</h2><span class="tag">BEFORE / AFTER</span></div>
+  <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:16px">
+    <div class="frame-wrap" style="padding:8px"><img src="assets/before-drawer.png" style="width:100%;display:block;border-radius:12px" alt="现状：右侧抽屉"></div>
+    <div class="rcard">
+      <h3>为什么换掉抽屉</h3>
+      <dl class="kv">
+        <dt>宽度</dt><dd>抽屉 500px，18 个环节挤成一列，名字一多就折行</dd>
+        <dt>海报</dt><dd>横排 180px 高、能横滚，但一屏只露 2 张</dd>
+        <dt>背景</dt><dd>抽屉盖住日历但没真正让位，底下还留着变暗的整月格子</dd>
+        <dt>上下文</dt><dd>看不到「这几天还有什么」，要关掉再点下一次</dd>
+      </dl>
+      <p class="note">改成整页后，这四条同时解决：内容列 700px+、海报竖版 292px、日历变成可用的侧栏、同日场次一眼可见。</p>
+    </div>
+  </div>
+
+  <p class="note" style="margin-top:28px">本页是设计稿原型（独立文件，未改线上代码）。数据全部来自线上真实的一场演出，海报直接引用现有图，便于按真尺寸判断密度。</p>
+</div>
+
+<script>
+const POSTER = 'http://192.168.2.203:61301/posters/';
+const POSTERS = ["12_9042976a09.jpg","12_6313288216.jpg","12_52feaee68c.jpg","12_6e715690a4.jpg","12_c7543d2e61.jpg","12_393a02d659.jpg","12_4a4a1bf017.jpg","12_e27cb5d63f.jpg","12_31b4f88974.jpg","12_10c2d3297c.jpg","12_50b6346c42.jpg","12_01b47b4d82.jpg"];
+const ROWS = [
+ ["13:05–13:20","ChorDoux",6,2,"group","#d4537e"],
+ ["13:20–13:35","色撞",4,0,"group","#2f8f9d"],
+ ["13:35–13:50","一号餐厅",2,4,"group","#d4537e"],
+ ["13:50–14:05","月令时",3,0,"group","#1d9e75"],
+ ["14:05–14:20","恋星",3,0,"group","#1d9e75"],
+ ["14:20–14:35","甜蜜四重奏",7,0,"group","#4a6fa5"],
+ ["14:35–14:50","CutieH♡ney!!!",5,0,"group","#8b5fbf"],
+ ["14:50–15:05","NEKORING",5,4,"group","#ba7517"],
+ ["15:05–15:20","翼下之愿",3,3,"group","#2f8f9d"],
+ ["15:20–15:35","逆光告白",3,0,"group","#d4537e"],
+ ["15:35–15:50","空号404",4,2,"group","#c4622d"],
+ ["15:50–16:05","INORI",5,3,"group","#ba7517"],
+ ["16:05–16:20","轻触心弦",7,0,"group","#4a6fa5"],
+ ["16:20–16:35","NEKOMIMI",5,4,"group","#1d9e75"],
+ ["16:35–16:50","Sweetix",2,2,"group","#4a6fa5"],
+ ["16:50–17:05","玻璃纱星",6,1,"group","#8b5fbf"],
+ ["17:05–17:20","砂糖心跳",7,0,"group","#c4622d"],
+ ["17:20–18:50","亦寒生日&毕业sp",0,25,"special",""]
+];
+const MEMBERS = {
+ "ChorDoux":["KyanoO","小豆Azuk1","小鱼shuna","月歌mukyo","白昼akari","砂糖satou"],
+ "甜蜜四重奏":["呜呜Haru","奈奈希Nanaki","柠柠","柳柳Roku","熠熠Bunrye","界瞳Hitomi","绪Yukio"],
+ "轻触心弦":["小禾Koka","小词Sanako","菜菜nana","萌萌Rimo","零酱lucky","飞飞Tobi","鹿柯Rokuka"],
+ "砂糖心跳":["小禾","缘缘","天天","桃沢","浅柠","皎皎","雨音"],
+ "NEKOMIMI":["口口叶koyo","呆毛","小透fuuka","幽幽yuzuno","黏黏nenori"],
+ "NEKORING":["柚子yuko","椰椰kokoro","芷星hoshi","辣辣karai","鱼樱ori"],
+ "CutieH♡ney!!!":["兜宝Doki","咬咬kami","夏芽Natsume","柚木Yuzuki","芝麻酱Michiru"],
+ "玻璃纱星":["亦寒","困困","左花","布丁","然然","雪球"],
+ "INORI":["mona","兔兔usa","卡琳Karin","夕夕Yuko","蒜蒜Shino"],
+ "空号404":["喵宅Nyao","小赤Aka","纯白Shiro","蛋蛋Tamako"],
+ "色撞":["Hana","Kururu","Moi","Ninami"],
+ "月令时":["小南MINA","霁幽yoyo","黑泽yoru"],
+ "恋星":["咪呀Mia","雨音","饼饼miru"],
+ "翼下之愿":["亦寒","依依","莲音"],
+ "逆光告白":["哭哭Uruu","小奏Rhythm","紫银Murasaki"],
+ "Sweetix":["栗子","闪闪"],
+ "一号餐厅":["亦寒","星泪"]
+};
+const SONGS = {
+ "ChorDoux":[["MY COLOR","Perfume"],["ハッピーシンセサイザ","EasyPop"]],
+ "一号餐厅":[["爱のままにわがままに","Juice=Juice"],["シルエット","KANA-BOON"],["ふわふわ時間","放課後ティータイム"],["Rage on","OLDCODEX"]],
+ "NEKORING":[["残酷な天使のテーゼ","高橋洋子"],["君の知らない物語","supercell"],["Snow halation","μ's"],["ファッションモンスター","きゃりーぱみゅぱみゅ"]],
+ "翼下之愿":[["硝子の少年","KinKi Kids"],["打上花火","DAOKO×米津玄師"],["夜に駆ける","YOASOBI"]],
+ "空号404":[["群青","YOASOBI"],["ただ君に晴れ","ヨルシカ"]],
+ "INORI":[["サクラミツツキ","SunSet Swish"],["君のこころは輝いてるかい？","Aqours"],["START:DASH!!","μ's"]],
+ "NEKOMIMI":[["チルドレンレコード","じん"],["ライオン","May'n/中島愛"],["God knows...","涼宮ハルヒ"],["ワールドイズマイン","supercell"]],
+ "Sweetix":[["夏祭り","Whiteberry"],["secret base～君がくれたもの～","ZONE"]],
+ "玻璃纱星":[["前前前世","RADWIMPS"]]
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- 侧栏月历 ---------- */
+const CAL = [
+  {d:'2026-10-30',t:'星轨回响',time:'17:00',c:'#8b5fbf',venue:'',n:3},
+  {d:'2026-10-31',t:'「苍蓝乐章」偶像公演',time:'14:00',c:'#d4537e',venue:'',n:16},
+  {d:'2026-10-31',t:'JOIU & LINK0571 爱豆快闪日02',time:'14:00',c:'#2f8f9d',venue:'',n:11},
+  {d:'2026-10-31',t:'Aniidol 偶像拼盘',time:'17:00',c:'#ba7517',venue:'',n:4},
+  {d:'2026-11-07',t:'Starling Fes Vol.1 黎明的赞美诗',time:'16:00',c:'#1d9e75',venue:'',n:12},
+  {d:'2026-11-14',t:'一场不寒冷的雨',time:'13:05',c:'#d4537e',venue:'OS 奥赛乐园',n:17},
+  {d:'2026-11-21',t:'LINK0571 MINILIVE',time:'13:00',c:'#8b5fbf',venue:'',n:10},
+  {d:'2026-11-21',t:'星遇企划 Day1',time:'',c:'#4a6fa5',venue:'',n:7},
+  {d:'2026-11-22',t:'星遇企划 Day2',time:'',c:'#4a6fa5',venue:'',n:7}
+];
+let cur = '2026-11-14';
+let openKey = '2026-11-14|一场不寒冷的雨';
+
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function renderMini(){
+  const y=2026,m=10;
+  const first=new Date(y,m,1);
+  const start=new Date(first); start.setDate(1-((first.getDay()+6)%7));
+  const byDate={}; CAL.forEach(e=>(byDate[e.d]||=[]).push(e));
+  const grid=$('#miniGrid'); grid.innerHTML='';
+  for(let i=0;i<42;i++){
+    const d=new Date(start); d.setDate(start.getDate()+i);
+    const k=ymd(d), out=d.getMonth()!==m, list=byDate[k]||[];
+    const b=document.createElement('button');
+    b.className='mcell'+(out?' out':'')+(k===cur?' on':'')+(k==='2026-11-25'?' today':'');
+    b.innerHTML=`<span class="d">${d.getDate()}</span>
+      <span class="mdots">${list.slice(0,3).map(e=>`<i style="background:${e.c}"></i>`).join('')}</span>`;
+    if(!out) b.onclick=()=>{cur=k; renderMini(); renderDayList();};
+    grid.appendChild(b);
+  }
+}
+function renderDayList(){
+  const box=$('#miniDay');
+  const list=CAL.filter(e=>e.d===cur);
+  const dt=new Date(cur+'T00:00:00');
+  const wk='日一二三四五六'[dt.getDay()];
+  if(!list.length){ box.innerHTML=`<div class="mdl-head"><b>${dt.getMonth()+1}月${dt.getDate()}日</b> · 周${wk}<span style="margin-left:auto">没有活动</span></div>`; return; }
+  box.innerHTML=`<div class="mdl-head"><b>${dt.getMonth()+1}月${dt.getDate()}日</b> · 周${wk}<span style="margin-left:auto">${list.length} 场</span></div>`+
+   list.map((e,i)=>`<button class="mdl-item${openKey===e.d+'|'+e.t?' on':''}" data-k="${e.d}|${esc(e.t)}">
+     <span class="bar" style="background:${e.c}"></span>
+     <span class="tx"><b>${esc(e.t)}</b><small>${e.time?e.time+' · ':''}${e.n} 次参演</small></span>
+   </button>`).join('');
+  box.querySelectorAll('.mdl-item').forEach(b=>b.onclick=()=>{
+    const e=CAL.find(x=>x.d+'|'+x.t===b.dataset.k); if(!e) return;
+    openKey=b.dataset.k; renderDayList();
+    if(e.d==='2026-11-14'){ $('#colsFull').hidden=false; $('#colsStub').hidden=true; }
+    else{
+      const dt2=new Date(e.d+'T00:00:00');
+      $('#stubTitle').textContent=e.t;
+      $('#stubDate').textContent=`${dt2.getMonth()+1}.${dt2.getDate()} 周${'日一二三四五六'[dt2.getDay()]}`;
+      $('#stubTime').textContent=e.time?e.time+' 开演':'时间待定';
+      $('#stubVenue').textContent=e.venue||'场地待定';
+      $('#colsFull').hidden=true; $('#colsStub').hidden=false;
+    }
+  });
+}
+
+/* ---------- 环节表 ---------- */
+function rowHTML(r,i,openSet){
+  const [t,nm,att,sg,kind,c]=r;
+  const open=openSet.has(i);
+  const sp=kind==='special';
+  const disp=sp?nm.replace(/sp$/i,'').trim():nm;
+  return `<button class="srow${sp?' sp':''}${open?' open':''}" data-i="${i}">
+      <span class="t">${t}</span>
+      <span class="nm">${sp?'<span class="sp">SP</span>':`<i class="cd" style="background:${c}"></i>`}${esc(disp)}</span>
+      <span class="k${att?'':' zero'}"><b>${att||'—'}</b></span>
+      <span class="k${sg?'':' zero'}"><b>${sg||'—'}</b></span>
+      <span class="chev">›</span>
+    </button>` + (open?openHTML(r):'');
+}
+function openHTML(r){
+  const [t,nm,att,sg,kind]=r;
+  const mem=MEMBERS[nm]||[];
+  const songs=SONGS[nm]||[];
+  return `<div class="sopen">
+    <div class="blk">
+      <div class="lbl">出席 ${att||0}<small>点击切换出席 / 缺席</small></div>
+      <div class="mchips">${mem.length
+        ? mem.map(n=>`<button class="mchip">${esc(n)}</button>`).join('')+`<button class="mchip add">＋</button>`
+        : `<button class="mchip add">＋ 添加出席</button>`}</div>
+    </div>
+    <div class="blk">
+      <div class="lbl">演出曲目 ${sg||0}<small>${songs.length?'从曲目库选':'还没录'}</small></div>
+      ${songs.length
+        ? `<ol class="songs">${songs.map((s,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><span class="sg">${esc(s[0])}</span><i class="ar">${esc(s[1])}</i></li>`).join('')}
+          <li><span class="n"></span><button class="mchip add">＋ 添加曲目</button></li></ol>`
+        : `<button class="mchip add">＋ 添加曲目 · 从曲目库选</button>`}
+    </div>
+    <div class="blk" style="grid-column:1/-1">
+      <div class="lbl">服装照片<small>团体照 / 个人直拍</small></div>
+      <div class="pht"><span class="ph">＋</span><span class="ph">＋</span></div>
+    </div>
+  </div>`;
+}
+function renderSheet(el, openSet, limit){
+  const rows=limit?ROWS.slice(0,limit):ROWS;
+  const head=`<div class="shead"><span class="t">时间</span><span class="nm">环节</span><span class="k">出席</span><span class="k">曲目</span><span class="chev"></span></div>`;
+  el.innerHTML=head+rows.map((r,i)=>rowHTML(r,i,openSet)).join('');
+  el.querySelectorAll('.srow').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    openSet.has(i)?openSet.delete(i):openSet.add(i);
+    renderSheet(el,openSet,limit);
+  });
+}
+
+/* ---------- 名单 ---------- */
+function renderPeople(){
+  const seen=new Set(), items=[];
+  ROWS.filter(r=>r[4]==='group').forEach(r=>{
+    (MEMBERS[r[1]]||[]).forEach(n=>{
+      if(seen.has(n)) return; seen.add(n); items.push([n,r[1],r[5]]);
+    });
+  });
+  $('#whoCount').textContent=`${items.length} 位偶像 · ${new Set(items.map(i=>i[1])).size} 个团体`;
+  $('#people').innerHTML=items.slice(0,12).map(([n,g,c])=>`
+    <div class="pcard">
+      <div class="av" style="background:${c}">${esc(n.slice(0,1))}</div>
+      <div class="tx"><b>${esc(n)}</b><small>${esc(g)}</small></div>
+    </div>`).join('');
+}
+
+function renderPeopleC(){
+  const seen=new Set(), items=[];
+  ROWS.filter(r=>r[4]==='group').forEach(r=>{
+    (MEMBERS[r[1]]||[]).forEach(n=>{
+      if(seen.has(n)) return; seen.add(n); items.push([n,r[1],r[5]]);
+    });
+  });
+  $('#whoCountC').textContent=`${items.length} 位偶像 · ${new Set(items.map(i=>i[1])).size} 个团体`;
+  $('#peopleC').innerHTML=items.slice(0,15).map(([n,g,c])=>`
+    <div class="pcard">
+      <div class="av" style="background:${c}">${esc(n.slice(0,1))}</div>
+      <div class="tx"><b>${esc(n)}</b><small>${esc(g)}</small></div>
+    </div>`).join('')+`
+    <div class="pcard more"><div class="tx"><b>还有 ${items.length-15} 位</b><small>直接搜索更快</small></div></div>`;
+}
+
+/* ---------- 装配 ---------- */
+$('#mainPoster').src=POSTER+POSTERS[0];
+$('#pthumbs').innerHTML=POSTERS.slice(1,5).map(p=>`<button class="pthumb"><img src="${POSTER+p}" alt=""></button>`).join('')
+  +`<button class="pmore"><b>＋8</b></button>`;
+const openA=new Set();
+renderSheet($('#sheet'),openA);
+renderSheet($('#sheetB'),new Set([0]),3);
+$('#tabs2').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-t]'); if(!b)return;
+  $('#tabs2').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  const t=b.dataset.t;
+  $('#panelProg').hidden=t!=='prog';
+  $('#panelWho').hidden=t!=='who';
+  $('#panelInfo').hidden=t!=='info';
+});
+renderPeople();
+renderPeopleC();
+renderMini(); renderDayList();
+
+/* ---------- 画框缩放 ---------- */
+function fit(id,fitId,w,h){
+  const f=document.getElementById(id), wrap=document.getElementById(fitId);
+  const s=Math.min(1, wrap.clientWidth/w);
+  f.style.transform=`scale(${s})`;
+  wrap.style.height=(h*s)+'px';
+}
+function fitAll(){
+  fit('frameA','fitA',1440,900);
+  fit('frameB','fitB',760,430);
+  fit('frameC','fitC',760,430);
+}
+window.addEventListener('resize',fitAll);
+window.addEventListener('load',fitAll);
+fitAll();
+
+
+</script>
+</body>
+</html>

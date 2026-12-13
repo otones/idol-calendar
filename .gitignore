@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# runtime state: sqlite database, photo files, model config — never tracked
+data/
+.env
+*.db
+*.db.bak*
+.xlsx
+
+# local test artifacts (screenshots, one-off deploy scripts)
+qc-test/

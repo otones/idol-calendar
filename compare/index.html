@@ -1,0 +1,429 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推活日记 vs 偶活日历 · 产品对比</title>
+<style>
+  :root{
+    --paper:#FBFAF8;
+    --card:#FFFFFF;
+    --ink:#1B1B1F;
+    --ink-2:#4A474E;
+    --ink-3:#87828B;
+    --line:#E7E2DA;
+    --line-2:#F1EDE6;
+    --ievent:#228BE6;
+    --ievent-soft:#EDF6FE;
+    --rose:#EE6A89;
+    --rose-soft:#FFF0F4;
+    --mint:#35BFA3;
+    --sans:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",system-ui,sans-serif;
+    --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink)}
+  body{font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px 120px}
+
+  /* ---------- header ---------- */
+  header.hero{padding:88px 0 56px;border-bottom:1px solid var(--line)}
+  .eyebrow{font:11px/1 var(--mono);letter-spacing:.22em;color:var(--ink-3);text-transform:uppercase}
+  h1{font-size:56px;line-height:1.18;letter-spacing:-.02em;margin:26px 0 0;font-weight:800}
+  h1 em{font-style:normal;color:var(--rose)}
+  h1 span.vs{font:400 26px/1 var(--mono);color:var(--ink-3);margin:0 20px;position:relative;top:-8px;letter-spacing:.02em}
+  .deck{margin:24px 0 0;max-width:760px;font-size:18px;line-height:1.8;color:var(--ink-2)}
+  .meta{display:flex;gap:0;margin-top:40px;flex-wrap:wrap}
+  .meta div{padding:0 28px;border-left:1px solid var(--line)}
+  .meta div:first-child{padding-left:0;border-left:0}
+  .meta b{display:block;font:600 13px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink);margin-bottom:4px}
+  .meta span{font-size:13px;color:var(--ink-3)}
+
+  /* ---------- section ---------- */
+  section{padding:64px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}
+  .sec-no{font:11px/1 var(--mono);letter-spacing:.16em;color:var(--ink-3);padding-top:6px}
+  .sec-head h2{font-size:26px;line-height:1.4;margin:0;font-weight:700;letter-spacing:-.01em}
+  .sec-head p{margin:0;font-size:14px;color:var(--ink-3);flex:1;text-align:right}
+
+  /* ---------- positioning ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .party{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 30px 26px;position:relative;overflow:hidden}
+  .party::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+  .party.ievent{--c:var(--ievent)}
+  .party.ours{--c:var(--rose)}
+  .party .tag{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--c);background:var(--cs);padding:6px 10px;border-radius:4px}
+  .party h3{margin:16px 0 2px;font-size:22px;font-weight:700}
+  .party .sub{font-size:13px;color:var(--ink-3);margin-bottom:18px}
+  .party .thesis{font-size:16px;line-height:1.85;color:var(--ink-2);margin:0 0 20px;padding-bottom:20px;border-bottom:1px dashed var(--line)}
+  .party ul{margin:0;padding:0;list-style:none}
+  .party li{font-size:14px;color:var(--ink-2);padding-left:16px;position:relative;margin-bottom:9px;line-height:1.8}
+  .party li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:var(--c);opacity:.55}
+  .party.ievent{--cs:var(--ievent-soft)}
+  .party.ours{--cs:var(--rose-soft)}
+
+  /* ---------- numbers ---------- */
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .num{padding:26px 24px 22px;border-left:1px solid var(--line)}
+  .num:first-child{border-left:0;padding-left:0}
+  .num .k{font:11px/1 var(--mono);letter-spacing:.14em;color:var(--ink-3);margin-bottom:18px}
+  .num .v{font:800 34px/1.1 var(--sans);letter-spacing:-.02em}
+  .num .v small{font-size:15px;font-weight:600;color:var(--ink-3);margin-left:4px;letter-spacing:0}
+  .num .who{margin-top:14px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+  .num .who i{font-style:normal;font:600 11px/1 var(--mono);letter-spacing:.08em;padding:2px 6px;border-radius:3px;margin-right:6px;vertical-align:1px}
+  .num .who i.a{color:var(--ievent);background:var(--ievent-soft)}
+  .num .who i.b{color:var(--rose);background:var(--rose-soft)}
+  .num .who br+*{margin-top:2px}
+
+  /* ---------- visual ---------- */
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .shot .hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line-2)}
+  .shot .hd b{font-size:14px;font-weight:700}
+  .shot .hd b i{font-style:normal;width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:1px}
+  .shot .hd span{font:11px/1 var(--mono);color:var(--ink-3);letter-spacing:.06em}
+  .shot figure{margin:0;position:relative;background:#F4F1EC;overflow:hidden}
+  .shot img{display:block;width:100%;height:340px;object-fit:cover;object-position:top left;filter:saturate(.98)}
+  .shot figcaption{padding:12px 20px;font-size:12px;color:var(--ink-3);border-top:1px solid var(--line-2)}
+
+  .zooms{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+  .zoom{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .zoom img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line-2)}
+  .zoom .cap{padding:14px 20px 16px;font-size:12.5px;line-height:1.8;color:var(--ink-3)}
+  .zoom .cap b{display:block;font-size:13px;color:var(--ink);font-weight:600;margin-bottom:3px}
+
+  .tokens{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .trow{display:grid;grid-template-columns:150px 1fr 1fr;border-top:1px solid var(--line-2)}
+  .trow:first-child{border-top:0;background:#FCFBF9}
+  .trow>div{padding:14px 20px;font-size:13.5px;line-height:1.7}
+  .trow>div:first-child{color:var(--ink-3);font:11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding-top:17px}
+  .trow>div:nth-child(2){border-left:1px solid var(--line-2)}
+  .trow>div:nth-child(3){border-left:1px solid var(--line-2)}
+  .trow.head>div{font:600 12px/1.6 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);padding-top:14px}
+  .sw{display:inline-flex;align-items:center;gap:7px;margin-right:14px;font:12px/1 var(--mono);color:var(--ink-2)}
+  .sw i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.08);display:inline-block}
+
+  /* ---------- models ---------- */
+  .models{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .model{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px}
+  .model h4{margin:0 0 4px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .model h4 i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .model .cap{font-size:12.5px;color:var(--ink-3);margin-bottom:18px}
+  .tree{font:12.5px/1.9 var(--mono);color:var(--ink-2);white-space:pre;overflow-x:auto;background:#FCFBF9;border:1px solid var(--line-2);border-radius:8px;padding:16px 18px}
+  .tree b{color:var(--ink);font-weight:600}
+  .tree em{font-style:normal;color:var(--ink-3)}
+  .model .note{margin:14px 0 0;font-size:13px;line-height:1.8;color:var(--ink-2);border-left:2px solid var(--line);padding-left:12px}
+
+  /* ---------- matrix ---------- */
+  .matrix{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .mrow{display:grid;grid-template-columns:132px 1fr 1fr;border-top:1px solid var(--line-2)}
+  .mrow:first-child{border-top:0}
+  .mrow>div{padding:15px 20px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+  .mrow>div:first-child{font:11px/1.7 var(--mono);letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;padding-top:18px;background:#FCFBF9;border-right:1px solid var(--line-2)}
+  .mrow>div:nth-child(2){border-right:1px solid var(--line-2)}
+  .mrow.head>div{background:#FCFBF9;font:600 13px/1.6 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);padding:16px 20px}
+  .mrow.head>div:nth-child(2){color:var(--ievent)}
+  .mrow.head>div:nth-child(3){color:var(--rose)}
+  .mrow strong{font-weight:600;color:var(--ink)}
+  .mrow em{font-style:normal;color:var(--ink-3);border-bottom:1px dotted #CFC8BE}
+
+  /* ---------- two lists ---------- */
+  .lists{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .list{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 28px 24px}
+  .list .lt{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .list .lt i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:600 11px/1 var(--mono);color:#fff}
+  .list.borrow .lt i{background:var(--ievent)}
+  .list.lead .lt i{background:var(--rose)}
+  .list h4{margin:0;font-size:16px;font-weight:700}
+  .list .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 18px}
+  .list ol{margin:0;padding:0;list-style:none;counter-reset:n}
+  .list li{counter-increment:n;position:relative;padding:14px 0 14px 34px;border-top:1px solid var(--line-2);font-size:14px;line-height:1.8;color:var(--ink-2)}
+  .list li:first-child{border-top:0;padding-top:2px}
+  .list li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:15px;font:600 11px/1 var(--mono);color:var(--ink-3)}
+  .list li:first-child::before{top:4px}
+  .list li b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+
+  /* ---------- conclusion ---------- */
+  .concl{background:var(--ink);color:#fff;border-radius:16px;padding:48px 48px 44px;margin-top:24px}
+  .concl .lbl{font:11px/1 var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.45)}
+  .concl p.big{font-size:26px;line-height:1.6;font-weight:700;margin:20px 0 0;letter-spacing:-.01em}
+  .concl p.big em{font-style:normal;color:#FFB3C4}
+  .concl p.small{font-size:14.5px;line-height:1.9;color:rgba(255,255,255,.68);margin:18px 0 0;max-width:820px}
+
+  .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+  .act{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .act .n{font:600 11px/1 var(--mono);color:var(--rose);letter-spacing:.12em}
+  .act h5{margin:12px 0 8px;font-size:15.5px;font-weight:700}
+  .act p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+  .act .why{margin-top:12px;font-size:12.5px;color:var(--ink-3);border-top:1px dashed var(--line);padding-top:10px}
+
+  footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;line-height:1.9;color:var(--ink-3)}
+  footer b{color:var(--ink-2);font-weight:600}
+
+  @media (max-width:980px){
+    .wrap{padding:0 22px 80px}
+    h1{font-size:38px}
+    .duo,.shots,.models,.lists,.actions{grid-template-columns:1fr}
+    .nums{grid-template-columns:1fr 1fr}
+    .num{border-left:0;border-top:1px solid var(--line);padding-left:0}
+    .num:first-child{border-top:0}
+    .trow,.mrow{grid-template-columns:1fr}
+    .trow>div,.mrow>div{border-left:0!important;border-right:0!important}
+    .shot img{height:240px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Product comparison · 2026.11.25</div>
+    <h1>推活日记<span class="vs">VS</span><em>偶活日历</em></h1>
+    <p class="deck">两个产品处理的是同一批对象——活动、团体、人。但一个在解决「<b>查得到</b>」，一个在解决「<b>记得住</b>」。<br>这份对比按定位、内容、功能、视觉四条线拆开看，最后给三条可以马上做的事。</p>
+    <div class="meta">
+      <div><b>对比维度</b><span>定位 / 内容模型 / 功能 / 视觉</span></div>
+      <div><b>观察样本</b><span>杭州 2026 季 · 81 场 · 67 份外部证据</span></div>
+      <div><b>观察对象</b><span>ievent.life 公开页面（未登录）</span></div>
+    </div>
+  </header>
+
+  <!-- 01 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <h2>定位：公共基础设施 与 私人档案馆</h2>
+      <p>同一批数据，两种取舍</p>
+    </div>
+    <div class="duo">
+      <div class="party ievent">
+        <span class="tag">IEVENT.LIFE · 推活日记</span>
+        <h3>公共情报平台</h3>
+        <div class="sub">面向全国地下偶像圈的信息基础设施</div>
+        <p class="thesis">任何人可以查、可以补、可以纠错。它的目标不是记录你的生活，而是让「这场演出在哪、几点、谁上场」这件事在全国范围内准确可查。</p>
+        <ul>
+          <li>全国范围，按行政区划（areaCode）筛选；首页只给上海/广州/北京/成都四个快捷入口</li>
+          <li>众包编辑：创建活动、从网页导入活动、编辑、报告问题，详情页留「最后编辑人 + 时间」</li>
+          <li>登录后可「登记参加」并记录花费，时间表由 AI 解析，明示「可能存在错误，仅供参考」</li>
+        </ul>
+      </div>
+      <div class="party ours">
+        <span class="tag">IDOL CALENDAR · 偶活日历</span>
+        <h3>私人档案馆</h3>
+        <div class="sub">只服务一个城市、一个人的追星生活</div>
+        <p class="thesis">不为全国服务，也不需要别人来编辑。它回答的是「我这个月去哪几场、这个团第几个上场、谁是生日 SP、这 419 首歌我听过几首」。</p>
+        <ul>
+          <li>单城（杭州），20 个场地，2026 年 81 场，含明确「不参加」的场次也留着做对照</li>
+          <li>以人为轴：活动是团体的时间线，团体下挂成员生命周期、曲目、服装、图集、微博源</li>
+          <li>数据三方交叉：手录 + 主办方微博 + ievent 证据，逐条可回溯到原始页面</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <h2>规模：它更广，我们更深</h2>
+      <p>同为 2026 年杭州口径</p>
+    </div>
+    <div class="nums">
+      <div class="num">
+        <div class="k">覆盖范围</div>
+        <div class="v">全国<small>vs 1 城</small></div>
+        <div class="who"><i class="a">IEVENT</i>按行政区划检索，跨城可用<br><i class="b">OURS</i>只做杭州，20 个场地</div>
+      </div>
+      <div class="num">
+        <div class="k">2026 场次</div>
+        <div class="v">68<small>/ 81</small></div>
+        <div class="who"><i class="a">IEVENT</i>它收录的杭州 2026 场次<br><i class="b">OURS</i>含 10 场明确不参加的对照</div>
+      </div>
+      <div class="num">
+        <div class="k">人物档案</div>
+        <div class="v">姓名<small>+ 头像</small></div>
+        <div class="who"><i class="a">IEVENT</i>pid + 头像 + 参演记录<br><i class="b">OURS</i>277 人 / 266 段成员关系 / 419 首歌</div>
+      </div>
+      <div class="num">
+        <div class="k">数据来源</div>
+        <div class="v">众包<small>+ AI 解析</small></div>
+        <div class="who"><i class="a">IEVENT</i>用户补录，海报截图解析时间表<br><i class="b">OURS</i>手录 + 微博 + ievent 交叉核对</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <h2>视觉：工具感 与 贴纸感</h2>
+      <p>截图取自各自真实页面</p>
+    </div>
+    <div class="shots">
+      <div class="shot">
+        <div class="hd"><b><i style="background:#228BE6"></i>ievent.life</b><span>活动列表</span></div>
+        <figure><img src="assets/ievent-list.png" alt="ievent.life 活动列表页"></figure>
+        <figcaption>左筛选（日期 / 标签 / 地区）+ 右列表；一屏 5–6 场；只有文字，没有物料图；蓝色链接承担全部强调</figcaption>
+      </div>
+      <div class="shot">
+        <div class="hd"><b><i style="background:#EE6A89"></i>偶活日历</b><span>月历视图</span></div>
+        <figure><img src="assets/cal-home.png" alt="偶活日历月历视图"></figure>
+        <figcaption>月历为主视图，格子里放「时间 + 活动名」贴纸；团体筛选做成顶部 chips，一屏就是一个月</figcaption>
+      </div>
+    </div>
+
+    <div class="zooms">
+      <div class="zoom">
+        <img src="assets/ievent-zoom.png" alt="ievent 活动详情：时间表与 AI 提示">
+        <div class="cap"><b>时间表：平铺、可纠错</b>时段 + 名字两列，AI 解析后明示「仅供参考」，右上角给「查看原始时间表 / 反馈错误」——把不确定性直接写在界面上。</div>
+      </div>
+      <div class="zoom">
+        <img src="assets/cal-zoom.png" alt="偶活日历团体档案：微博同步与统计">
+        <div class="cap"><b>团体档案：可维护的实体</b>微博账号带同步时间与「贴链接 / 更换」，下面是累计场次、现役成员、曲目库三个指标——这类档案在 ievent 里不存在。</div>
+      </div>
+    </div>
+
+    <div class="tokens">
+      <div class="trow head"><div>项目</div><div>ievent.life</div><div>偶活日历</div></div>
+      <div class="trow"><div>风格</div><div>Mantine 默认组件库，工具感、克制</div><div>蜡笔波普：奶油底 + 莓果粉 + 贴纸质感</div></div>
+      <div class="trow"><div>色板</div><div><span class="sw"><i style="background:#FFFFFF"></i>#FFF</span><span class="sw"><i style="background:#228BE6"></i>#228BE6</span><span class="sw"><i style="background:#868E96"></i>#868E96</span></div><div><span class="sw"><i style="background:#FFF8F4"></i>#FFF8F4</span><span class="sw"><i style="background:#EE6A89"></i>#EE6A89</span><span class="sw"><i style="background:#2E2431"></i>#2E2431</span></div></div>
+      <div class="trow"><div>排版</div><div>正文 13–14px，行高紧凑，靠分割线分组</div><div>正文 15px，层级靠字重与灰度，不压字号</div></div>
+      <div class="trow"><div>圆角</div><div>4–8px（表单与卡片几乎同值）</div><div>贴纸 12px / 卡片 20px / 弹窗 24px</div></div>
+      <div class="trow"><div>信息密度</div><div>高：一场活动 3 行，名单一整段折行</div><div>中：一场活动 1 枚贴纸，靠点开看细节</div></div>
+      <div class="trow"><div>图片</div><div>列表页无图，详情页才有海报与人物头像</div><div>团体图集 / 图钉在档案页，月历不占图</div></div>
+      <div class="trow"><div>暗色模式</div><div>有，顶栏可切换</div><div>无</div></div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <h2>内容模型：谁在这场 与 第几个上场</h2>
+      <p>这是两个产品最本质的分岔</p>
+    </div>
+    <div class="models">
+      <div class="model">
+        <h4><i style="background:#228BE6"></i>ievent.life</h4>
+        <div class="cap">活动为中心，人物与地点只是索引</div>
+        <div class="tree"><b>活动 Event</b>
+├─ 日期 · 场地 · 开场 / 开演
+├─ 票价 <em>（分票种，可备注）</em>
+├─ 标签 · 简介 · 官方网站
+├─ 海报 <em>（原始物料直出）</em>
+├─ <b>出场人物</b> pid + 头像 <em>（无顺序）</em>
+└─ <b>时间表</b> 时段 × 名字 <em>（平铺，AI 解析）</em></div>
+        <p class="note">它能回答「谁来」，但回答不了「第几个上、几点结束、这一段是不是生日 SP」——时间表是若干条互不相关的行。</p>
+      </div>
+      <div class="model">
+        <h4><i style="background:#EE6A89"></i>偶活日历</h4>
+        <div class="cap">以人为轴，活动是人的时间线</div>
+        <div class="tree"><b>活动 Event</b>
+└─ <b>环节 Appearance</b> <em>order_no 顺序 + 时段</em>
+   ├─ group <em>→ 团体</em>
+   ├─ special <em>生日 / 毕业 / 周年标签</em>
+   └─ solo <em>→ 成员</em>
+<b>团体 Group</b> ← 别名归一
+├─ <b>成员关系</b> 现役 / 暂休 / 毕业 + 起止
+├─ 曲目 419 · 服装 · 图集
+└─ 微博源 <em>（自动同步）</em></div>
+        <p class="note">同一场演出，它存下来的是「第 9 位 17:50–18:05 雾」，而不是「雾 参加了这场」。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <h2>逐项对比</h2>
+      <p>11 个决策点上的实际差异</p>
+    </div>
+    <div class="matrix">
+      <div class="mrow head"><div>维度</div><div>ievent.life</div><div>偶活日历</div></div>
+      <div class="mrow"><div>内容主体</div><div>活动。人物、地点是活动的属性</div><div><strong>人。</strong>活动是团体与成员的时间线</div></div>
+      <div class="mrow"><div>编辑方式</div><div>众包，登录即可改，留编辑署名与时间</div><div>单人维护，本地库，没有账号体系</div></div>
+      <div class="mrow"><div>时间表</div><div>平铺时段 + 名字，AI 解析，可查看原图 / 反馈错误</div><div><strong>有序环节</strong>，手工校序，支持插位与 SP 标记</div></div>
+      <div class="mrow"><div>人物</div><div>姓名 + 头像 + 参演过的活动</div><div>成员关系 / 毕业日期 / 微博号 / 喜欢星级</div></div>
+      <div class="mrow"><div>音乐</div><div>无曲目概念</div><div>419 首曲目库，挂在团体下</div></div>
+      <div class="mrow"><div>参加与花费</div><div>登录后登记参加，可记账</div><div>Excel「是否参加」+ 票价已入库，<em>但没做统计</em></div></div>
+      <div class="mrow"><div>地区</div><div>全国，行政区划检索，跨城行程可用</div><div>杭州单城，20 个场地</div></div>
+      <div class="mrow"><div>物料</div><div>活动海报 + 人物头像墙，列表页无图</div><div>团体图集与图钉，<em>活动页没有海报位</em></div></div>
+      <div class="mrow"><div>溯源</div><div>编辑署名 + 报告问题 + 原始时间表</div><div>67 份证据链在库里，<em>界面上看不见</em></div></div>
+      <div class="mrow"><div>检索</div><div>关键词 + 日期区间 + 标签 + 地区</div><div>团体 chips 筛选 + 月份翻页</div></div>
+      <div class="mrow"><div>暗色模式</div><div>有</div><div>无</div></div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <h2>该抄的四件 与 已经领先的四件</h2>
+      <p>抄结构，不抄信息架构</p>
+    </div>
+    <div class="lists">
+      <div class="list borrow">
+        <div class="lt"><i>→</i><h4>值得借鉴</h4></div>
+        <p class="hint">都是低成本、能直接落到现有页面上的</p>
+        <ol>
+          <li><b>活动详情页的海报位</b>它把原始海报直出在左栏，一眼确认「是不是这场」。我们的活动页只有标题和名单，团体图集却没地方放活动物料。</li>
+          <li><b>出场人物头像墙</b>我们早就存了 persons 和 pid，只差头像。补上之后「这场都有谁」从读名字变成扫人脸。</li>
+          <li><b>登记参加 + 花费</b>我们的「是否参加」「票价」已经在库里躺着，缺的只是一个年度页：去了几场、花了多少、最常去哪个场地。</li>
+          <li><b>数据来源可见</b>我们有 67 份证据、三方交叉，界面上一句都没说。加个来源标记，数据可信度立刻可感知。</li>
+        </ol>
+      </div>
+      <div class="list lead">
+        <div class="lt"><i>✓</i><h4>已经领先</h4></div>
+        <p class="hint">这些是它结构上做不到、不是没做的</p>
+        <ol>
+          <li><b>环节顺序与 SP 标记</b>「第 9 位 17:50–18:05」和「17:10 生日 SP」这种信息，它平铺的时间表装不下。</li>
+          <li><b>成员生命周期</b>现役 / 暂休 / 毕业 + 起止日期 + 微博号，团体的「现在长什么样」是可查的。</li>
+          <li><b>曲目、服装、图集</b>419 首歌与团体绑定，这是档案库才有的深度。</li>
+          <li><b>多写法归一</b>呼叫转移AngelRing ≡ 呼叫转移、雾 ≡ 雾Ukimu、茉云kumo ≡ 雲Kumo，靠别名与中文核心匹配兜住。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">07</div>
+      <h2>结论</h2>
+      <p>下一步只做三件</p>
+    </div>
+    <div class="concl">
+      <div class="lbl">VERDICT</div>
+      <p class="big">它不是我们的竞品，是<em>上游数据源</em>。<br>它赢在覆盖与协作，我们赢在顺序、关系与记忆。</p>
+      <p class="small">所以别把偶活日历改成「小号 ievent」——补全情报是它的事。我们要做的是把它给不了的那部分做透：一场演出里谁第几个上、这个人什么时候毕业、这首歌我听了几次、这一年我为这些花了多少钱。</p>
+    </div>
+    <div class="actions">
+      <div class="act">
+        <div class="n">ACTION 01</div>
+        <h5>活动页加物料区</h5>
+        <p>海报 + 出场人物头像墙，复用已有的图片上传接口与 persons 数据。</p>
+        <div class="why">成本：一个详情区块；收益：确认「是不是这场」的速度</div>
+      </div>
+      <div class="act">
+        <div class="n">ACTION 02</div>
+        <h5>年度概览页</h5>
+        <p>场次 / 花费 / 场地 / 团体 Top，数据全部来自现有 event 与 appearance。</p>
+        <div class="why">成本：一个只读页面；收益：把「追星一年」变成可回看的东西</div>
+      </div>
+      <div class="act">
+        <div class="n">ACTION 03</div>
+        <h5>每场标数据来源</h5>
+        <p>ievent / 微博主办方 / 手录，标在详情页角落，点开能到原始链接。</p>
+        <div class="why">成本：一个字段；收益：67 份证据链第一次被人看见</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>数据口径</b>：杭州 2026 年场次取日历库 81 场（含 10 场明确不参加），ievent 侧取该平台按 areaCode 330100 检索到的 68 场；人物与曲目数取 bootstrap 快照（277 人 / 266 段成员关系 / 419 首歌 / 102 个团体 / 20 个场地）。<br>
+    <b>截图说明</b>：ievent.life 侧为公开页面（未登录），列表页与活动详情页；偶活日历侧为月历视图与团体档案页。截图时间 2026-11-25。
+  </footer>
+
+</div>
+</body>
+</html>

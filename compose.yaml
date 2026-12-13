@@ -1,0 +1,33 @@
+services:
+  idol-calendar:
+    build: .
+    image: idol-calendar:latest
+    container_name: idol-calendar
+    restart: unless-stopped
+    ports:
+      # host port comes from .env (IDOL_PORT), the container always listens on 8770
+      - "${IDOL_PORT:-61301}:8770"
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      # sqlite database + photo files; the only state that must survive a rebuild
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8770/',timeout=3).status<500 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  default:
+    ipam:
+      config:
+        # explicit: docker's default pool is exhausted here and falls back to 192.168.x,
+        # whose reply packets get routed into the tailscale tunnel on this host
+        - subnet: 172.16.64.0/20

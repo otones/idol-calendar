@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>偶活日历</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=__V__">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2L14.1 9.9L22 12L14.1 14.1L12 22L9.9 14.1L2 12L9.9 9.9Z" fill="#EE6A89"/>
+    </svg>
+    <span class="brandtext"><b>偶活日历</b><i>IDOL CALENDAR</i></span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="calendar">日历</button>
+    <button class="tab" data-view="groups">团体</button>
+    <button class="tab" data-view="idols">偶像</button>
+    <button class="tab" data-view="songs">歌曲</button>
+    <button class="tab" data-view="settings">设置</button>
+  </nav>
+  <div class="spacer"></div>
+  <button class="btn ghost" id="newGroupBtn" hidden>新建团体</button>
+  <button class="btn ghost" id="newIdolBtn" hidden>新建偶像</button>
+  <button class="btn solid" id="newEventBtn"><span class="plus">+</span><span class="btntext">新建演出</span></button>
+</header>
+
+<main>
+  <section id="calendarView">
+    <div class="calwrap" id="calWrap">
+      <div class="calmain" id="calMain">
+        <div class="sectionhead">
+          <div class="titlewrap">
+            <div class="monthyear" id="monthYear"></div>
+            <h1 class="monthtitle"><span id="monthLabel"></span><span class="mon">月</span></h1>
+            <p class="subtitle" id="monthSub"></p>
+          </div>
+          <div class="nextcard" id="nextCard" hidden></div>
+          <div class="calnav" id="monthNav">
+            <button class="roundbtn" id="prevMonth" aria-label="上个月">‹</button>
+            <button class="roundbtn" id="nextMonth" aria-label="下个月">›</button>
+            <button class="btn ghost sm" id="todayBtn">今天</button>
+          </div>
+        </div>
+
+        <div class="filterbar" id="filterBar"></div>
+
+        <div class="calendar">
+          <div class="weekhead">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="wk">六</span><span class="wk">日</span>
+          </div>
+          <div class="calgrid" id="calGrid"></div>
+        </div>
+      </div>
+
+      <aside class="calside" id="calSide">
+        <div class="mini-head">
+          <div>
+            <div class="mini-year" id="miniYear"></div>
+            <div class="mini-month"><b id="miniMonth"></b><span>月</span></div>
+          </div>
+          <div class="mini-nav">
+            <button class="mbtn" id="miniPrev" aria-label="上个月">‹</button>
+            <button class="mbtn" id="miniNext" aria-label="下个月">›</button>
+            <button class="mtoday" id="miniToday">今天</button>
+          </div>
+        </div>
+        <div class="mini-week">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="wk">六</span><span class="wk">日</span>
+        </div>
+        <div class="mini-grid" id="miniGrid"></div>
+        <div class="mini-foot" id="miniFoot"></div>
+        <div class="mini-day" id="miniDay"></div>
+      </aside>
+
+      <section class="evpane" id="evPane">
+        <div class="evinner" id="evInner"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="groupsView" hidden>
+    <div class="split">
+      <aside class="glist" id="groupList"></aside>
+      <div class="gdetail" id="groupDetail"></div>
+    </div>
+  </section>
+
+  <section id="idolsView" hidden>
+    <div class="split">
+      <aside class="glist" id="idolList"></aside>
+      <div class="gdetail" id="idolDetail"></div>
+    </div>
+  </section>
+
+  <section id="songsView" hidden>
+    <div class="songhead">
+      <div class="songhead-l">
+        <h2 class="songtitle">歌曲库</h2>
+        <p class="songsub" id="songSub"></p>
+      </div>
+      <div class="songhead-r">
+        <input class="songsearch" id="songSearch" placeholder="搜歌名 / 罗马音 / 译名 / 原唱" autocomplete="off">
+        <button class="btn ghost sm" id="newSongBtn"><span class="plus">+</span>新建歌曲</button>
+      </div>
+    </div>
+    <div class="songfilter" id="songFilter" hidden></div>
+    <div class="songtable" id="songTable"></div>
+  </section>
+
+  <section id="settingsView" hidden>
+    <div class="songhead">
+      <div class="songhead-l">
+        <h2 class="songtitle">设置</h2>
+        <p class="songsub" id="setSub">抓取微博用哪个身份，决定能不能自动翻博文</p>
+      </div>
+      <div class="songhead-r">
+        <button class="btn ghost sm" id="addAccBtn"><span class="plus">+</span>添加账号</button>
+      </div>
+    </div>
+    <div id="settingsBody"></div>
+  </section>
+</main>
+
+<aside class="drawer" id="syncDrawer" hidden>
+  <div class="drawer-inner" id="syncInner"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="modal-wrap" id="modalWrap" hidden>
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="/static/app.js?v=__V__"></script>
+<div class="verbadge" title="静态资源版本号">v__V__</div>
+</body>
+</html>
